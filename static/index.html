@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books API Frontend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>📚 Library Manager</h1>
+                <p>Manage your reading list with ease</p>
+            </div>
+            <div class="header-controls">
+                 <!-- Future controls like search could go here -->
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Add Book Section -->
+            <section class="card form-card">
+                <h2>Add New Book</h2>
+                <form id="addBookForm">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" required minlength="3" placeholder="e.g. The Great Gatsby">
+                    </div>
+                    <div class="form-group">
+                        <label for="author">Author</label>
+                        <input type="text" id="author" required minlength="2" placeholder="e.g. F. Scott Fitzgerald">
+                    </div>
+                     <div class="form-row">
+                        <div class="form-group">
+                            <label for="rating">Rating (1-5)</label>
+                            <input type="number" id="rating" required min="1" max="5" placeholder="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year</label>
+                            <input type="number" id="year" required min="1900" max="2030" placeholder="2023">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" required maxlength="100" placeholder="Short description..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                </form>
+            </section>
+
+            <!-- Book List Section -->
+            <section class="book-list-section">
+                <div class="list-header">
+                    <h2>Your Collection</h2>
+                    <div class="filter-controls">
+                        <input type="number" id="filterYear" placeholder="Filter by Year">
+                        <button id="filterBtn" class="btn btn-secondary">Filter</button>
+                        <button id="resetBtn" class="btn btn-outline">Reset</button>
+                    </div>
+                </div>
+                <div id="booksContainer" class="books-grid">
+                    <!-- Books will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
